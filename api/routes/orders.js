@@ -1,0 +1,2 @@
+const r = require("express").Router(); const c = require("../controllers/orderController"); const auth = require("../middleware/auth");
+r.get("/", c.getAll); r.get("/:id", c.getById); r.post("/", auth, c.create); r.put("/:id", auth, c.update); r.delete("/:id", auth, c.delete); module.exports = r;
